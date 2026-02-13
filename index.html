@@ -1,14 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
+  <title>오늘 뭐먹지?</title>
   <link href='/style.css' rel='stylesheet'>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">MEAL PICKER</p>
+      <h1>오늘 뭐먹지?</h1>
+      <p class="subtitle">내 위치 또는 주소 기준으로 실제 주변 음식점을 빠르게 추천받으세요.</p>
+      <div class="location-actions">
+        <button id="locateBtn" class="primary-btn" type="button">내 위치로 추천 받기</button>
+      </div>
+      <div class="manual-location" aria-label="수동 위치 입력">
+        <label for="manualLocationInput">위치 직접 입력 (주소/장소명)</label>
+        <div class="manual-row">
+          <input id="manualLocationInput" type="text" placeholder="예: 서울시청, 강남역, 홍대입구" />
+          <button id="applyLocationBtn" class="secondary-btn" type="button">주소 적용</button>
+        </div>
+        <label for="presetLocationSelect">빠른 위치 선택</label>
+        <select id="presetLocationSelect">
+          <option value="">선택 안 함</option>
+          <option value="서울시청">서울시청</option>
+          <option value="강남역">강남역</option>
+          <option value="홍대입구">홍대입구</option>
+          <option value="부산 서면">부산 서면</option>
+        </select>
+      </div>
+      <p id="statusText" class="status" aria-live="polite">위치 권한 또는 주소 입력으로 주변 추천을 시작합니다.</p>
+    </header>
+
+    <section class="controls" aria-label="필터">
+      <label class="control">
+        <span>가격대(추정)</span>
+        <select id="priceFilter">
+          <option value="all">전체</option>
+          <option value="1">₩ (1만원 이하)</option>
+          <option value="2">₩₩ (1~2만원)</option>
+          <option value="3">₩₩₩ (2만원 이상)</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>카테고리</span>
+        <select id="categoryFilter">
+          <option value="all">전체</option>
+          <option value="한식">한식</option>
+          <option value="중식">중식</option>
+          <option value="양식">양식</option>
+          <option value="일식">일식</option>
+          <option value="디저트">디저트</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>정렬</span>
+        <select id="sortFilter">
+          <option value="recommend">추천순</option>
+          <option value="distance">거리순</option>
+        </select>
+      </label>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>주변 추천 리스트</h2>
+        <p id="resultCount">0개</p>
+      </div>
+      <ul id="restaurantList" class="cards" aria-live="polite"></ul>
+    </section>
+  </main>
   <script defer type="text/javascript" src="/main.js"></script>
 </body>
 </html>

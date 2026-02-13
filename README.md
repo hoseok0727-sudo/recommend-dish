@@ -1,1 +1,1 @@
-A simple HTML/JS/CSS starter template
+오늘 뭐먹지? - 메뉴 추천 웹 서비스
